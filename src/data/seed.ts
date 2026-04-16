@@ -77,6 +77,7 @@ const TITLES = [
   'Add loading skeleton to board',
   'Fix scroll jank on filter change',
   'Standardize date formatting',
+  
 ];
 
 const DESCRIPTIONS = [

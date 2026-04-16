@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useMemo } from 'react';
 import { AddTaskForm } from './components/AddTaskForm';
 import { Board } from './components/Board';
 import { Header } from './components/Header';
@@ -11,8 +11,9 @@ export default function App() {
   const [visibleIds, setVisibleIds] = useState<string[] | null>(null);
 
   // Flattened list of all tasks — used by cards for related-task lookups, etc.
-  const allTasks: Task[] = Object.values(state.tasks);
-
+  const allTasks: Task[] = useMemo(() => {
+    return Object.values(state.tasks);
+  }, [state.tasks]);
   const handleSearchResults = useCallback(
     (ids: string[] | null, _query: string) => {
       setVisibleIds(ids);
@@ -27,14 +28,20 @@ export default function App() {
         if (fromIdx === -1) return prev;
         const toIdx = direction === 'left' ? fromIdx - 1 : fromIdx + 1;
         if (toIdx < 0 || toIdx >= prev.columns.length) return prev;
-
-        const from = prev.columns[fromIdx];
-        const to = prev.columns[toIdx];
+        const newColumns = prev.columns.map((col) => ({
+          ...col,
+          taskIds: [...col.taskIds],
+        }));
+        const from = newColumns[fromIdx];
+        const to = newColumns[toIdx];
         const taskIdx = from.taskIds.indexOf(taskId);
         from.taskIds.splice(taskIdx, 1);
         to.taskIds.push(taskId);
 
-        return { columns: prev.columns, tasks: prev.tasks };
+         return {
+      ...prev,
+      columns: newColumns,
+    };
       });
     },
     [],
