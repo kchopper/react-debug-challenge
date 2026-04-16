@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+
+# TS incremental build artifacts
+.tsbuild-node
+*.tsbuildinfo
+
+# Answer key — never commit or share with the candidate
+INTERVIEWER_NOTES.md
