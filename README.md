@@ -1,8 +1,8 @@
-# Rabia — Task Board
+# Taskly — Task Board
 
 Hi, and welcome!
 
-This is **Rabia**, our internal task-board tool. A small team has been using it
+This is **Taskly**, our internal task-board tool. A small team has been using it
 for a while and over the last couple of sprints we've been collecting user
 complaints faster than we can fix them. We brought you in to help work through
 the backlog.

@@ -10,7 +10,7 @@ export function Header({ totalTasks }: Props) {
       <div className="header__left">
         <div className="header__logo">R</div>
         <div>
-          <h1 className="header__title">Rabia</h1>
+          <h1 className="header__title">Taskly</h1>
           <p className="header__subtitle">
             {totalTasks} task{totalTasks === 1 ? '' : 's'} across the board
           </p>
