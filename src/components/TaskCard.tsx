@@ -1,3 +1,4 @@
+
 import type { Task } from '../types';
 
 interface Props {
@@ -43,7 +44,7 @@ function relatedCount(task: Task, allTasks: Task[]): number {
 export function TaskCard({ task, allTasks, onMoveLeft, onMoveRight }: Props) {
   const rate = completionRateFor(task.assignee, allTasks);
   const related = relatedCount(task, allTasks);
-
+console.count("task card render")
   return (
     <div className={`card card--${task.priority}`}>
       <div className="card__title">{task.title}</div>
