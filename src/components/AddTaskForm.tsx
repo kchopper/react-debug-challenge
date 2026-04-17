@@ -21,7 +21,7 @@ export function AddTaskForm({ onAdd }: Props) {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'enter') {
+          if (e.key === 'Enter') {
             submit();
           }
         }}

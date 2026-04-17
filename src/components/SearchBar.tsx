@@ -15,21 +15,29 @@ export function SearchBar({ allTasks, onResults }: Props) {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (query.trim() === '') {
-      onResults(null, '');
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    searchTasks(allTasks, query).then((results) => {
-      onResults(
-        results.map((r) => r.id),
-        query,
-      );
-      setLoading(false);
-    });
-  }, [query, allTasks, onResults]);
+useEffect(() => {
+  if (query.trim() === '') {
+    onResults(null, '');
+    setLoading(false);
+    return;
+  }
+
+  let isCurrent = true;
+  setLoading(true);
+
+  searchTasks(allTasks, query).then((results) => {
+    if (!isCurrent) return; 
+    onResults(
+      results.map((r) => r.id),
+      query,
+    );
+    setLoading(false);
+  });
+
+  return () => {
+    isCurrent = false; 
+  };
+}, [query, allTasks, onResults]);
 
   return (
     <div className="search">

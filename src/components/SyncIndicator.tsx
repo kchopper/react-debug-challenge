@@ -14,7 +14,7 @@ export function SyncIndicator() {
       setSecondsAgo(delta);
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [lastSync]);
 
   const refresh = () => {
     setLastSync(Date.now());
